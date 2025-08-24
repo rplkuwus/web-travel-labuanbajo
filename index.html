@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Labuan Bajo</title>
+  <meta name="description" content="Website pariwisata Labuan Bajo: destinasi, hotel, galeri, dan kontak." />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+  <style>
+    :root{
+      --primary:#0ea5e9; /* sky-500 */
+      --primary-dark:#0369a1; /* sky-800 */
+      --bg:#0b1020;
+      --card:#11162a;
+      --muted:#cbd5e1;
+      --ring:rgba(14,165,233,.3);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;
+      color:#f8fafc; background:linear-gradient(180deg,#0b1020 0%,#0d1326 60%, #0b1020 100%);
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Header */
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px);
+      background:rgba(11,16,32,.6); border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .logo{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+      background:radial-gradient(120px 60px at 20% 20%, #22d3ee 0%, #0ea5e9 30%, #1d4ed8 90%);
+      box-shadow:0 6px 30px rgba(14,165,233,.35);
+    }
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:10px;opacity:.9}
+    nav a:hover, nav a.active{background:rgba(14,165,233,.12);opacity:1}
+    .spacer{flex:1}
+    .btn-primary{background:linear-gradient(90deg,var(--primary),#60a5fa);padding:10px 14px;border-radius:12px;color:white;font-weight:600;box-shadow:0 6px 24px rgba(14,165,233,.35)}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden}
+    .hero-inner{max-width:1200px;margin:auto;padding:72px 20px 48px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .hero h1{font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted);font-size:14px}
+    .hero img{border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.35)}
+
+    /* Sections */
+    section{max-width:1200px;margin:auto;padding:56px 20px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+    .section-title h2{margin:0;font-size:clamp(22px,3.2vw,34px)}
+    .section-sub{color:var(--muted);margin:0 0 22px}
+
+    /* Cards */
+    .grid{display:grid;gap:18px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+    .card img{height:180px;width:100%;object-fit:cover}
+    .card .body{padding:14px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .badge{font-size:12px;color:#93c5fd;padding:4px 8px;border:1px solid rgba(147,197,253,.35);border-radius:999px}
+    .meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin-top:8px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:12px;cursor:pointer;transition:transform .2s ease}
+    .gallery img:hover{transform:scale(1.02)}
+
+    /* Contact */
+    form{display:grid;gap:12px;max-width:720px}
+    input, textarea{background:#0e142a;border:1px solid rgba(255,255,255,.1);color:#e5e7eb;padding:12px 14px;border-radius:12px;outline:none}
+    input:focus, textarea:focus{border-color:var(--primary); box-shadow:0 0 0 4px var(--ring)}
+    textarea{min-height:120px;resize:vertical}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    /* Footer */
+    footer{padding:26px 20px;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,.06);background:rgba(0,0,0,.2)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero-inner{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr 1fr}
+      .grid-4{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width: 640px){
+      nav ul{display:none}
+      .menu-btn{display:inline-flex}
+      .grid-3,.grid-4{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .form-row{grid-template-columns:1fr}
+    }
+
+    /* Mobile menu */
+    .menu-btn{display:none;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:10px}
+    .mobile-nav{display:none}
+    .mobile-nav.open{display:block}
+    .mobile-nav a{display:block;padding:12px 16px;border-top:1px solid rgba(255,255,255,.06)}
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">LB</div>
+        <div>Explore Labuan Bajo</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#tempat-wisata">Tempat Wisata</a></li>
+          <li><a href="#hotel">Hotel</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#kontak">Kontak Kami</a></li>
+        </ul>
+      </nav>
+      <div class="spacer"></div>
+      <a class="btn-primary" href="#kontak">Rencanakan Trip</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰ Menu</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home">Home</a>
+      <a href="#tempat-wisata">Tempat Wisata</a>
+      <a href="#hotel">Hotel</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#kontak">Kontak Kami</a>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <span class="chip">🏝️ Destinasi Premium • 🐉 Komodo • 🐠 Diving</span>
+        <h1>Jelajahi Keajaiban <span style="color:#7dd3fc">Labuan Bajo</span></h1>
+        <p>Mulai dari Pulau Komodo, Pink Beach, hingga panorama ikonik Pulau Padar.
+          Temukan hotel terbaik, galeri foto menawan, dan rencanakan liburan impian Anda.</p>
+        <div class="cta">
+          <a class="btn-primary" href="#tempat-wisata">Lihat Destinasi</a>
+          <a class="chip" href="#galeri">Lihat Galeri →</a>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1589302291871-0a446ab5a86c?q=80&w=1600&auto=format&fit=crop" alt="Panorama Labuan Bajo dan pulau-pulau" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPAT WISATA -->
+  <section id="tempat-wisata">
+    <div class="section-title">
+      <h2>Tempat Wisata Populer</h2>
+      <a class="chip" href="#hotel">Butuh Hotel? →</a>
+    </div>
+    <p class="section-sub">Destinasi wajib yang membuat Labuan Bajo mendunia.</p>
+
+    <div class="grid grid-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1570063578733-6a33b69d143d?q=80&w=1600&auto=format&fit=crop" alt="Pulau Padar" />
+        <div class="body">
+          <h3>Pulau Padar</h3>
+          <span class="badge">Sunrise Hike</span>
+          <p class="meta">⏱️ 2–3 jam trip • 📍 Taman Nasional Komodo</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1558980664-10ea78a07f4b?q=80&w=1600&auto=format&fit=crop" alt="Pink Beach" />
+        <div class="body">
+          <h3>Pink Beach</h3>
+          <span class="badge">Snorkeling</span>
+          <p class="meta">🏖️ Pasir merah muda • Air jernih</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1544551763-8dd44758c2dd?q=80&w=1600&auto=format&fit=crop" alt="Pulau Komodo" />
+        <div class="body">
+          <h3>Pulau Komodo</h3>
+          <span class="badge">Wildlife</span>
+          <p class="meta">🐉 Komodo • Tur ranger resmi</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=1600&auto=format&fit=crop" alt="Manta Point" />
+        <div class="body">
+          <h3>Manta Point</h3>
+          <span class="badge">Diving</span>
+          <p class="meta">🤿 Arus tenang • Berjumpa pari manta</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?q=80&w=1600&auto=format&fit=crop" alt="Gili Lawa" />
+        <div class="body">
+          <h3>Gili Lawa</h3>
+          <span class="badge">Sunset Spot</span>
+          <p class="meta">🌅 Savana emas • Puncak panorama</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?q=80&w=1600&auto=format&fit=crop" alt="Kelor Island" />
+        <div class="body">
+          <h3>Pulau Kelor</h3>
+          <span class="badge">Hiking Ringan</span>
+          <p class="meta">⛰️ Trek singkat • Laut biru toska</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOTEL -->
+  <section id="hotel">
+    <div class="section-title">
+      <h2>Hotel Rekomendasi</h2>
+      <a class="chip" href="#kontak">Butuh Itinerary? →</a>
+    </div>
+    <p class="section-sub">Pilihan akomodasi favorit wisatawan di Labuan Bajo.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1551776235-dde6d4829808?q=80&w=1600&auto=format&fit=crop" alt="Ayana Komodo Waecicu Beach" />
+        <div class="body">
+          <h3>Ayana Komodo Waecicu Beach</h3>
+          <p class="meta">⭐️⭐️⭐️⭐️⭐️ • Pantai privat • Sunset deck</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=1600&auto=format&fit=crop" alt="Plataran Komodo Resort" />
+        <div class="body">
+          <h3>Plataran Komodo Resort</h3>
+          <p class="meta">Villa tepi pantai • Aktivitas snorkeling</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1551776235-39773c3abbf1?q=80&w=1600&auto=format&fit=crop" alt="Bintang Flores Hotel" />
+        <div class="body">
+          <h3>Bintang Flores Hotel</h3>
+          <p class="meta">Kolam renang • Dekat pusat kota</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri">
+    <div class="section-title">
+      <h2>Galeri</h2>
+      <a class="chip" id="openSlideshow" href="#galeri">Tampilkan Slide ▶</a>
+    </div>
+    <p class="section-sub">Kumpulan foto terbaik dari destinasi Labuan Bajo.</p>
+    <div class="gallery" id="gallery">
+      <img src="https://images.unsplash.com/photo-1589302291871-0a446ab5a86c?q=80&w=800&auto=format&fit=crop" alt="Pulau dan laut Labuan Bajo" />
+      <img src="https://images.unsplash.com/photo-1558980664-10ea78a07f4b?q=80&w=800&auto=format&fit=crop" alt="Pantai berpasir merah muda" />
+      <img src="https://images.unsplash.com/photo-1570063578733-6a33b69d143d?q=80&w=800&auto=format&fit=crop" alt="Pulau Padar dari atas" />
+      <img src="https://images.unsplash.com/photo-1544551763-8dd44758c2dd?q=80&w=800&auto=format&fit=crop" alt="Komodo" />
+      <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=800&auto=format&fit=crop" alt="Manta di laut" />
+      <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?q=80&w=800&auto=format&fit=crop" alt="Savana senja" />
+      <img src="https://images.unsplash.com/photo-1542037104857-ffbb0b9155fb?q=80&w=800&auto=format&fit=crop" alt="Pulau kecil biru" />
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=800&auto=format&fit=crop" alt="Resort tepi laut" />
+      <img src="https://images.unsplash.com/photo-1551776235-39773c3abbf1?q=80&w=800&auto=format&fit=crop" alt="Hotel dengan pemandangan laut" />
+      <img src="https://images.unsplash.com/photo-1551776235-dde6d4829808?q=80&w=800&auto=format&fit=crop" alt="Lobi hotel mewah" />
+      <img src="https://images.unsplash.com/photo-1563298723-dcfebaa392e3?q=80&w=800&auto=format&fit=crop" alt="Dermaga kayu" />
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=800&auto=format&fit=crop" alt="Laut biru tenang" />
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak">
+    <div class="section-title">
+      <h2>Kontak Kami</h2>
+      <span class="chip">Respon cepat dalam jam kerja</span>
+    </div>
+    <p class="section-sub">Ada pertanyaan atau ingin bantuan menyusun paket wisata? Kirim pesan Anda, kami bantu dari A–Z.</p>
+    <form id="contactForm" novalidate>
+      <div class="form-row">
+        <div>
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" placeholder="Nama lengkap" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="email@contoh.com" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="tanggal">Tanggal Perjalanan</label>
+          <input id="tanggal" name="tanggal" type="date" required />
+        </div>
+        <div>
+          <label for="tamu">Jumlah Tamu</label>
+          <input id="tamu" name="tamu" type="number" min="1" value="2" required />
+        </div>
+      </div>
+      <div>
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" name="pesan" placeholder="Ceritakan rencana perjalanan Anda…" required></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="border:none;cursor:pointer">Kirim Pesan</button>
+    </form>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Explore Labuan Bajo • Dibuat dengan ❤ untuk pariwisata NTT
+  </footer>
+
+  <!-- LIGHTBOX & JS -->
+  <div id="lightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:20px">
+    <button id="closeLightbox" aria-label="Tutup" style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 12px;cursor:pointer">✕ Tutup</button>
+    <img id="lightboxImg" src="" alt="Preview" style="max-width:96vw;max-height:86vh;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.6)" />
+  </div>
+
+  <script>
+    // Tahun footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    menuBtn?.addEventListener('click',()=>{
+      mobileNav.classList.toggle('open');
+    });
+    mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileNav.classList.remove('open')));
+
+    // Nav active on scroll
+    const links = document.querySelectorAll('header nav a');
+    const sections = [...links].map(a=>document.querySelector(a.getAttribute('href')));
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        const idx = sections.indexOf(entry.target);
+        if(idx>-1){
+          links[idx].classList.toggle('active', entry.isIntersecting);
+        }
+      })
+    },{root:null,threshold:.25});
+    sections.forEach(s=>s && observer.observe(s));
+
+    // Lightbox untuk galeri
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightbox = document.getElementById('closeLightbox');
+    document.getElementById('gallery').addEventListener('click',(e)=>{
+      if(e.target.tagName==='IMG'){
+        lightboxImg.src = e.target.src.replace('w=800','w=1600');
+        lightbox.style.display='flex';
+      }
+    });
+    closeLightbox.addEventListener('click',()=> lightbox.style.display='none');
+    lightbox.addEventListener('click',(e)=>{ if(e.target===lightbox) lightbox.style.display='none'; });
+
+    // Slideshow otomatis dari galeri
+    const openSlide = document.getElementById('openSlideshow');
+    openSlide.addEventListener('click',(e)=>{
+      e.preventDefault();
+      const imgs = [...document.querySelectorAll('#gallery img')].map(i=>i.src);
+      let idx = 0; lightbox.style.display='flex'; lightboxImg.src = imgs[idx];
+      const interval = setInterval(()=>{
+        if(lightbox.style.display==='none'){ clearInterval(interval); return; }
+        idx = (idx+1)%imgs.length; lightboxImg.src = imgs[idx];
+      }, 2200);
+    });
+
+    // Validasi form kontak
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(this).entries());
+      if(!data.nama || !data.email || !data.pesan){
+        alert('Mohon lengkapi data yang wajib diisi.'); return;
+      }
+      // Demo: tampilkan ringkasan (di produksi kirim ke backend)
+      alert(`Terima kasih, ${data.nama}!\nPesan Anda sudah kami terima.\nTanggal: ${data.tanggal||'-'} | Tamu: ${data.tamu||'-'}`);
+      this.reset();
+    });
+  </script>
+</body>
+</html>
